@@ -94,8 +94,6 @@ public class LAppMinimumModel extends CubismUserModel {
      * モデルの更新処理。モデルのパラメーターから描画状態を決定する
      */
     public void update() {
-        isUpdated(false);
-
         final float deltaTimeSeconds = LAppMinimumPal.getDeltaTime();
         _userTimeSeconds += deltaTimeSeconds;
 
@@ -120,8 +118,6 @@ public class LAppMinimumModel extends CubismUserModel {
         updateScheduler.onLateUpdate(model, deltaTimeSeconds);
 
         model.update();
-
-        isUpdated(true);
     }
 
     /**
@@ -226,6 +222,9 @@ public class LAppMinimumModel extends CubismUserModel {
 
     // model3.jsonからモデルを生成する
     private boolean setupModel(String model3JsonPath) {
+        isUpdated = true;
+        isInitialized = false;
+
         byte[] model3Json = LAppMinimumPal.loadFileAsBytes(model3JsonPath);
 
         CubismModelSettingJson modelSetting = null;
@@ -353,6 +352,9 @@ public class LAppMinimumModel extends CubismUserModel {
         }
 
         motionManager.stopAllMotions();
+
+        isUpdated = false;
+        isInitialized = true;
 
         return true;
     }

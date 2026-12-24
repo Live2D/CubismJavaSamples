@@ -7,11 +7,15 @@
 
 package com.live2d.demo.minimum;
 
+import android.opengl.GLES20;
+
 import com.live2d.demo.LAppDefine;
 import com.live2d.demo.TouchManager;
 import com.live2d.sdk.cubism.framework.math.CubismMatrix44;
 import com.live2d.sdk.cubism.framework.math.CubismViewMatrix;
 import com.live2d.sdk.cubism.framework.rendering.android.CubismRenderTargetAndroid;
+
+import static android.opengl.GLES20.*;
 
 public class LAppMinimumView implements AutoCloseable {
     /**
@@ -118,7 +122,7 @@ public class LAppMinimumView implements AutoCloseable {
                 1.0f, 0.0f
             };
 
-            LAppMinimumModel model = LAppMinimumLive2DManager.getInstance().getModel(0);
+            LAppMinimumModel model = LAppMinimumLive2DManager.getInstance().getModel();
             float alpha = getSpriteAlpha(2);    // 片方のみ不透明度を取得できるようにする。
 
             renderingSprite.setColor(1.0f, 1.0f, 1.0f, alpha);
@@ -171,6 +175,9 @@ public class LAppMinimumView implements AutoCloseable {
 
         // 別のレンダリングターゲットへ向けて描画する場合
         if (renderingTarget != RenderingTarget.NONE) {
+            // 透過設定
+            GLES20.glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+
             // 使用するターゲット
             useTarget = (renderingTarget == RenderingTarget.VIEW_FRAME_BUFFER)
                 ? renderingBuffer

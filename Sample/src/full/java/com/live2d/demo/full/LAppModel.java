@@ -25,6 +25,7 @@ import com.live2d.sdk.cubism.framework.motion.CubismBreathUpdater;
 import com.live2d.sdk.cubism.framework.motion.CubismExpressionMotion;
 import com.live2d.sdk.cubism.framework.motion.CubismExpressionUpdater;
 import com.live2d.sdk.cubism.framework.motion.CubismEyeBlinkUpdater;
+import com.live2d.sdk.cubism.framework.motion.CubismLipSyncUpdater;
 import com.live2d.sdk.cubism.framework.motion.CubismLookUpdater;
 import com.live2d.sdk.cubism.framework.motion.CubismMotion;
 import com.live2d.sdk.cubism.framework.motion.CubismPhysicsUpdater;
@@ -234,10 +235,7 @@ public class LAppModel extends CubismUserModel {
         String voice = modelSetting.getMotionSoundFileName(group, number);
         if (!voice.equals("")) {
             String path = modelHomeDirectory + voice;
-
-            // 別スレッドで音声再生
-            LAppWavFileHandler voicePlayer = new LAppWavFileHandler(path);
-            voicePlayer.start();
+            wavFileHandler.start(path);
         }
 
         if (debugMode) {
@@ -506,6 +504,21 @@ public class LAppModel extends CubismUserModel {
             }
         }
 
+        // EyeBlinkIds
+        int eyeBlinkIdCount = modelSetting.getEyeBlinkParameterCount();
+        for (int i = 0; i < eyeBlinkIdCount; i++) {
+            eyeBlinkIds.add(modelSetting.getEyeBlinkParameterId(i));
+        }
+
+        // LipSyncIds
+        int lipSyncIdCount = modelSetting.getLipSyncParameterCount();
+        for (int i = 0; i < lipSyncIdCount; i++) {
+            lipSyncIds.add(modelSetting.getLipSyncParameterId(i));
+        }
+        if (lipSyncIdCount > 0) {
+            updateScheduler.addUpdatableList(new CubismLipSyncUpdater(lipSyncIds, wavFileHandler));
+        }
+
         // Look
         {
             look = CubismLook.create();
@@ -524,18 +537,6 @@ public class LAppModel extends CubismUserModel {
         }
 
         updateScheduler.sortUpdatableList();
-
-        // EyeBlinkIds
-        int eyeBlinkIdCount = modelSetting.getEyeBlinkParameterCount();
-        for (int i = 0; i < eyeBlinkIdCount; i++) {
-            eyeBlinkIds.add(modelSetting.getEyeBlinkParameterId(i));
-        }
-
-        // LipSyncIds
-        int lipSyncIdCount = modelSetting.getLipSyncParameterCount();
-        for (int i = 0; i < lipSyncIdCount; i++) {
-            lipSyncIds.add(modelSetting.getLipSyncParameterId(i));
-        }
 
         if (modelSetting == null || modelMatrix == null) {
             LAppPal.printLog("Failed to setupModel().");
@@ -697,6 +698,11 @@ public class LAppModel extends CubismUserModel {
      * 現フレームでメインモーションがパラメーターを更新したか
      */
     private boolean motionUpdated;
+
+    /**
+     * wavファイルハンドラ
+     */
+    private final LAppWavFileHandler wavFileHandler = new LAppWavFileHandler();
 
     /**
      * フレームバッファ以外の描画先

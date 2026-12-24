@@ -15,7 +15,7 @@ Cubism Java Framework および Live2D Cubism Core Javaと組み合わせて使�
 ## Cubism 5.3新機能や過去バージョンとの互換性について
 
 本 SDK はCubism 5.3に対応した製品です。
-Cubism 5.3 Editorに搭載された新機能のSDK対応については [こちら](https://docs.live2d.com/cubism-sdk-manual/cubism-5-3-new-functions/)をご確認ください。  
+Cubism 5.3 Editorに搭載された新機能のSDK対応については [こちら](https://docs.live2d.com/cubism-sdk-manual/cubism-5-3-new-functions/)をご確認ください。
 過去バージョンのCubism SDKとの互換性については [こちら](https://docs.live2d.com/cubism-sdk-manual/compatibility-with-cubism-5-3/)をご確認ください。
 
 
@@ -71,26 +71,26 @@ Core : [CHANGELOG.md](Core/CHANGELOG.md)
 
 | 開発ツール          | バージョン            |
 |----------------|------------------|
-| Android Studio | Panda 4 2025.3.4 Patch 1 |
-| Gradle | 8.11.1 |
-| Android Gradle Plugin | 8.9.1 |
+| Android Studio | Rabbit 3 2026.2.3 Patch 1 |
+| Gradle | 9.3.1 |
+| Android Gradle Plugin | 9.1.1 |
 | Gradle JDK | 21.0.7 |
-| Android SDK Platform | 36.0 |
+| Android SDK Platform | 37.0 |
 
 ## 動作確認環境
 
 ### Java
 
-本サンプルアプリケーションは**Java SE 7**以上のJavaバージョンで動作します。
+本サンプルアプリケーションは**Java SE 8**以上のJavaバージョンで動作します。
 
 ### Android
 
 | API レベル | デバイス     | 16KBページサイズ *1 |
 |---------|----------|:-------------:|
-| 36      | Pixel 9  |      ✔︎       |
-| 36      | Pixel 7a |               |
+| 37      | Pixel 9  |      ✔︎       |
+| 37      | Pixel 7a |               |
 
-※ エミュレーターは API 21 / 36 で動作確認済み
+※ エミュレーターは API 21 / 37 で動作確認済み
 
 本サンプルアプリケーションは**Android API 21**以上のAndroidバージョンで動作します。
 *1 開発者向けオプションを使用して有効にした環境となります

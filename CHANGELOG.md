@@ -5,6 +5,37 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 
+## [5-r.6] - 2026-12-24
+
+### Added
+
+* Add lip sync support to the Full sample app.
+
+### Changed
+
+* Change the background color of the Full and Minimum sample apps from white to black.
+* Move `isUpdated` and `isInitialized` flag operations in the `LAppMinimumModel` class from `update()` to `setupModel()`.
+* Change `LAppWavFileHandler` class to not extend `Thread` and to hold a single instance in `LAppModel`.
+* Change `LAppWavFileHandler` class to play back the parsed PCM data directly instead of reading the WAV file with `MediaExtractor`.
+* Change the compile and target SDK version of Android OS to 17.0 (API 37).
+  * Upgrade the version of Android Gradle Plugin from 8.9.1 to 9.1.1.
+  * Upgrade the version of Gradle from 8.11.1 to 9.3.1.
+  * Upgrade the compile and target compatibility of Java from 7 to 8.
+  * Change the minimum version of Android Studio to Panda 3 | 2025.3.3 Patch 1.
+  * Clean up deprecated build settings (`android.enableJetifier`, root `task clean` definition).
+  * Upgrade the version of foojay-resolver-convention plugin from 0.10.0 to 1.0.0.
+
+### Fixed
+
+* Unify the blend function setting in the `onSurfaceCreated()` method of the `LAppMinimumDelegate` class with the `LAppDelegate` class.
+* Fix a missing blend function setting in the `postModelDraw()` method of the `LAppMinimumView` class.
+* Fix missing resource release of `AudioTrack` in `LAppWavFileHandler` class.
+
+### Removed
+
+* Remove the unused `number` argument from the `getModel()` method in the `LAppMinimumLive2DManager` class.
+
+
 ## [5-r.5] - 2026-06-04
 
 ### Changed
@@ -254,6 +285,7 @@ Also adjust the return value of the getSpriteAlpha function.
 * New released!
 
 
+[5-r.6]: https://github.com/Live2D/CubismJavaSamples/compare/5-r.5...5-r.6
 [5-r.5]: https://github.com/Live2D/CubismJavaSamples/compare/5-r.5-beta.1.1...5-r.5
 [5-r.5-beta.1.1]: https://github.com/Live2D/CubismJavaSamples/compare/5-r.5-beta.1...5-r.5-beta.1.1
 [5-r.5-beta.1]: https://github.com/Live2D/CubismJavaSamples/compare/5-r.4.1...5-r.5-beta.1
