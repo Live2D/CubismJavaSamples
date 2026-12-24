@@ -59,7 +59,7 @@ public class LAppMinimumDelegate {
 
         // 透過設定
         GLES20.glEnable(GLES20.GL_BLEND);
-        GLES20.glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        GLES20.glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
 
         if (textureManager == null) {
             textureManager = new LAppMinimumTextureManager();
@@ -85,7 +85,7 @@ public class LAppMinimumDelegate {
         CubismShaderAndroid.deleteInstance();
 
         LAppMinimumLive2DManager live2DManager = LAppMinimumLive2DManager.getInstance();
-        live2DManager.getModel(0).reloadRenderer();
+        live2DManager.getModel().reloadRenderer();
     }
 
     public void onSurfaceChanged(int width, int height) {
@@ -107,7 +107,7 @@ public class LAppMinimumDelegate {
         LAppMinimumPal.updateTime();
 
         // 画面初期化
-        glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
+        glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         glClearDepthf(1.0f);
 

@@ -92,10 +92,9 @@ public class LAppMinimumLive2DManager {
     /**
      * 現在のシーンで保持しているモデルを返す
      *
-     * @param number モデルリストのインデックス値
-     * @return モデルのインスタンスを返す。インデックス値が範囲外の場合はnullを返す
+     * @return モデルのインスタンスを返す
      */
-    public LAppMinimumModel getModel(int number) {
+    public LAppMinimumModel getModel() {
         return model;
     }
 

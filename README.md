@@ -16,7 +16,7 @@ Please check the [license](LICENSE.md) before using this SDK.
 ## Compatibility with Cubism 5.3 new features and previous Cubism SDK versions
 
 This SDK is compatible with Cubism 5.3.
-For SDK compatibility with new features in Cubism 5.3 Editor, please refer to [here](https://docs.live2d.com/en/cubism-sdk-manual/cubism-5-3-new-functions/).  
+For SDK compatibility with new features in Cubism 5.3 Editor, please refer to [here](https://docs.live2d.com/en/cubism-sdk-manual/cubism-5-3-new-functions/).
 For compatibility with previous versions of Cubism SDK, please refer to [here](https://docs.live2d.com/en/cubism-sdk-manual/compatibility-with-cubism-5-3/).
 
 
@@ -71,26 +71,26 @@ Core : [CHANGELOG.md](Core/CHANGELOG.md)
 
 | Development Tools | Version |
 |-------------------|--|
-| Android Studio | Panda 4 2025.3.4 Patch 1 |
-| Gradle | 8.11.1 |
-| Android Gradle Plugin | 8.9.1 |
+| Android Studio | Rabbit 3 2026.2.3 Patch 1 |
+| Gradle | 9.3.1 |
+| Android Gradle Plugin | 9.1.1 |
 | Gradle JDK | 21.0.7 |
-| Android SDK Platform | 36.0 |
+| Android SDK Platform | 37.0 |
 
 ## Operation environment
 
 ### Java
 
-This sample application runs with **Java SE 7** or higher Java versions.
+This sample application runs with **Java SE 8** or higher Java versions.
 
 ### Android
 
 | API Level | Device   | 16KB page sizes *1 |
 |-----------|----------|:------------------:|
-| 36        | Pixel 9  |         ✔︎         |
-| 36        | Pixel 7a |                    |
+| 37        | Pixel 9  |         ✔︎         |
+| 37        | Pixel 7a |                    |
 
-Note: The emulator has been tested with API 21 / 36.
+Note: The emulator has been tested with API 21 / 37.
 
 This sample application runs with **Android API 21** or higher Android versions.
 *1 This environment has been enabled using developer options.
